@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dawson Li's academic homepage. Video generation, multimodal post-training, spatial vision, and robotics.">
+  <meta name="robots" content="noindex">
+  <title>Dawson Li's Homepage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f9fafb;
+      --surface: #fff;
+      --heading: #1e293b;
+      --text: #374151;
+      --muted: #526071;
+      --border: #e1e6ed;
+      --link: #1b5ab9;
+      --accent: #1d5ee8;
+      --accent-text: #fff;
+      --interest: #eef2f7;
+      --portrait: #e8eef7;
+      --journal: #e1edfd;
+      --journal-text: #1e4d90;
+      --conference: #dfefe5;
+      --conference-text: #205a3a;
+      --shadow: 0 1px 3px rgb(28 41 61 / 0.09);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #15171b;
+      --surface: #22252c;
+      --heading: #f1f4f9;
+      --text: #dce1e9;
+      --muted: #b5becc;
+      --border: #3a414d;
+      --link: #99bcff;
+      --accent: #f0bd52;
+      --accent-text: #1d2027;
+      --interest: #343d4a;
+      --portrait: #2c394f;
+      --journal: #2b4266;
+      --journal-text: #c5dcff;
+      --conference: #24473a;
+      --conference-text: #b4edcc;
+      --shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    h1, h2, h3, h4, strong { color: var(--heading); }
+    a { color: var(--link); text-decoration: none; text-underline-offset: 0.18em; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .skip {
+      position: fixed;
+      z-index: 3;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.45rem 0.8rem;
+      background: var(--surface);
+      transform: translateY(-180%);
+    }
+    .skip:focus { transform: none; }
+    .theme-toggle {
+      position: fixed;
+      z-index: 2;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: grid;
+      min-width: 2.65rem;
+      min-height: 2.65rem;
+      place-items: center;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--shadow);
+      font: 700 1.1rem/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { filter: brightness(0.94); }
+    .page {
+      width: min(100%, 72rem);
+      margin-inline: auto;
+      padding: 2rem 1rem;
+    }
+    .layout { display: grid; gap: 2rem; }
+    .profile h1 {
+      margin-bottom: 1rem;
+      font-size: 1.875rem;
+      line-height: 1.2;
+      font-weight: 750;
+    }
+    .portrait {
+      display: block;
+      width: min(12rem, 100%);
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+      border-radius: 0.5rem;
+      background: var(--portrait);
+      box-shadow: var(--shadow);
+    }
+    .role { margin-bottom: 1.5rem; color: var(--muted); font-size: 1.125rem; }
+    .links, .interests ul { padding: 0; list-style: none; }
+    .links { display: grid; gap: 0.65rem; margin-bottom: 2rem; }
+    .links a { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .link-icon {
+      display: inline-grid;
+      width: 1.15rem;
+      height: 1.15rem;
+      place-items: center;
+      color: var(--link);
+      font-size: 0.85rem;
+      font-weight: 750;
+      line-height: 1;
+    }
+    .interests {
+      max-width: 24rem;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .interests h2 { margin-bottom: 0.55rem; font-size: 1.125rem; font-weight: 650; }
+    .interests ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .interests li {
+      border-radius: 999px;
+      padding: 0.22rem 0.7rem;
+      background: var(--interest);
+      font-size: 0.875rem;
+    }
+    main { min-width: 0; }
+    main section + section { margin-top: 2rem; }
+    .section-title, .group-title {
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title { margin-bottom: 1rem; font-size: 1.5rem; line-height: 1.3; }
+    .about p + p { margin-top: 1rem; }
+    .cards { display: grid; gap: 1rem; }
+    .card {
+      padding: 1.25rem;
+      border-radius: 0.5rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .degree h3 { font-size: 1.125rem; font-weight: 650; }
+    .advisor { margin-top: 0.45rem; color: var(--muted); }
+    .group-title { margin-bottom: 0.85rem; font-size: 1.25rem; line-height: 1.35; }
+    .publication-group + .publication-group { margin-top: 1.4rem; }
+    .publication h4 { margin-bottom: 0.25rem; font-size: 1rem; font-weight: 650; }
+    .authors { margin-bottom: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+    .citation { color: var(--muted); font-size: 0.875rem; }
+    .venue {
+      display: inline-block;
+      margin-right: 0.4rem;
+      border-radius: 0.25rem;
+      padding: 0.06rem 0.44rem;
+      background: var(--conference);
+      color: var(--conference-text);
+      font-weight: 650;
+    }
+    .venue.journal { background: var(--journal); color: var(--journal-text); }
+    footer {
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.95rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.875rem;
+    }
+    footer p + p { margin-top: 0.25rem; }
+
+    @media (min-width: 48rem) {
+      .page { padding-block: 3rem; }
+      .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+      .profile { position: sticky; top: 2rem; align-self: start; }
+    }
+    @media (min-width: 64rem) {
+      .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle color theme">
+    <span aria-hidden="true">☾</span>
+  </button>
+
+  <div class="page">
+    <div class="layout">
+      <aside class="profile" aria-label="Profile">
+        <h1>Dawson Li</h1>
+        <img class="portrait" src="nailong-avatar.webp" width="640" height="800" alt="Nai Long waving">
+        <p class="role">Algorithm Expert @ ByteDance</p>
+
+        <ul class="links" aria-label="Profiles">
+          <li><a href="https://cn.linkedin.com/in/dongxuan-li-0145a0117"><span class="link-icon" aria-hidden="true">in</span>LinkedIn</a></li>
+          <li><a href="https://www.researchgate.net/scientific-contributions/Dongxuan-Li-2123528298"><span class="link-icon" aria-hidden="true">R</span>ResearchGate publications</a></li>
+        </ul>
+
+        <section class="interests" aria-labelledby="interests-title">
+          <h2 id="interests-title">Research Interests</h2>
+          <ul>
+            <li>Video Generation</li>
+            <li>Multimodal Post-Training</li>
+            <li>Reinforcement Learning</li>
+            <li>Reward Modeling</li>
+            <li>3D Reconstruction</li>
+            <li>Visual SLAM</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main id="content">
+        <section class="about" aria-labelledby="about-heading">
+          <h2 id="about-heading" class="section-title">About Me</h2>
+          <p>I am an algorithm expert at <strong>ByteDance</strong>, working on video generation and multimodal post-training. I develop reinforcement learning and reward models for Seedance, build data pipelines for supervised fine-tuning (SFT), and work on continued training and cross-platform training and inference alignment for CapCut's template-based video generation.</p>
+          <p>Previously, I led work on controllable 3D camera motion, 3D reconstruction, and real-time 6DoF tracking at <strong>vivo</strong>. I also worked on XR tracking and visual localization at Tencent, Alibaba Cloud, and NetEase. I earned my bachelor's and master's degrees at <strong>Zhejiang University</strong> under <a href="https://person.zju.edu.cn/en/rongxiong">Prof. Rong Xiong</a> and was a visiting scholar at the <strong>University of Delaware</strong> with <a href="https://udel.edu/~ghuang/">Prof. Guoquan Huang</a>. I publish as Dongxuan Li.</p>
+        </section>
+
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading" class="section-title">Education</h2>
+          <div class="cards">
+            <article class="card degree">
+              <h3>M.Eng. in Control Science and Engineering</h3>
+              <p>College of Control Science and Engineering</p>
+              <p>Zhejiang University</p>
+              <p class="advisor">Advisor <a href="https://person.zju.edu.cn/en/rongxiong">Prof. Rong Xiong</a></p>
+            </article>
+            <article class="card degree">
+              <h3>Visiting Scholar in Mechanical Engineering</h3>
+              <p>Robot Perception and Navigation Group</p>
+              <p>University of Delaware</p>
+              <p class="advisor">Host <a href="https://udel.edu/~ghuang/">Prof. Guoquan Huang</a></p>
+            </article>
+            <article class="card degree">
+              <h3>B.Eng. in Automation</h3>
+              <p>Zhejiang University</p>
+              <p class="advisor">Thesis advisor <a href="https://person.zju.edu.cn/en/rongxiong">Prof. Rong Xiong</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section id="publications" aria-labelledby="publications-heading">
+          <h2 id="publications-heading" class="section-title">Publications</h2>
+
+          <div class="publication-group">
+            <h3 class="group-title">Journals</h3>
+            <div class="cards">
+              <article class="card publication">
+                <h4><a href="https://doi.org/10.1109/TITS.2019.2942760">Persistent Stereo Visual Localization on Cross-Modal Invariant Map</a></h4>
+                <p class="authors">Xiaqing Ding, Yue Wang, Rong Xiong, <strong>Dongxuan Li</strong>, Li Tang, Huan Yin, Liang Zhao</p>
+                <p class="citation"><span class="venue journal">T-ITS</span> IEEE Transactions on Intelligent Transportation Systems, 21(11), 4646–4658, 2020</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="publication-group">
+            <h3 class="group-title">Conferences</h3>
+            <div class="cards">
+              <article class="card publication">
+                <h4><a href="https://doi.org/10.1109/ICRA57147.2024.10610313">Advancing Virtual Reality Interaction: A Ring-Shaped Controller and Pose Tracking</a></h4>
+                <p class="authors">Zhuqing Zhang, <strong>Dongxuan Li</strong>, Jiayao Ma, Yijia He, Pan Ji, Rong Xiong, Hongdong Li, Yue Wang</p>
+                <p class="citation"><span class="venue">ICRA</span> IEEE International Conference on Robotics and Automation, 2024</p>
+              </article>
+              <article class="card publication">
+                <h4><a href="https://doi.org/10.1109/IROS.2018.8593846">Laser Map Aided Visual Inertial Localization in Changing Environment</a></h4>
+                <p class="authors">Xiaqing Ding, Yue Wang, <strong>Dongxuan Li</strong>, Li Tang, Huan Yin, Rong Xiong</p>
+                <p class="citation"><span class="venue">IROS</span> IEEE/RSJ International Conference on Intelligent Robots and Systems, 2018</p>
+              </article>
+              <article class="card publication">
+                <h4><a href="https://doi.org/10.23919/ACC.2017.7963501">Gyro-Aided Camera-Odometer Online Calibration and Localization</a></h4>
+                <p class="authors"><strong>Dongxuan Li</strong>, Kevin Eckenhoff, Kanzhi Wu, Yue Wang, Rong Xiong, Guoquan Huang</p>
+                <p class="citation"><span class="venue">ACC</span> American Control Conference, 2017</p>
+              </article>
+              <article class="card publication">
+                <h4><a href="https://doi.org/10.1109/ROBIO.2016.7866388">Work Day and Night: A Learning Based Illumination Irrelevant Grasp Planning Method</a></h4>
+                <p class="authors">Peng Wang, <strong>Dongxuan Li</strong>, Yue Wang, Rong Xiong</p>
+                <p class="citation"><span class="venue">ROBIO</span> IEEE International Conference on Robotics and Biomimetics, 2016</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>Last updated December 2026</p>
+      <p>© 2026 Dawson Li</p>
+    </footer>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    const icon = toggle.querySelector('span');
+    const preferenceKey = 'dawson-homepage-theme';
+    let savedTheme;
+    try { savedTheme = localStorage.getItem(preferenceKey); } catch {}
+
+    let dark = savedTheme === 'dark' ||
+      (savedTheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+
+    function applyTheme() {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(dark));
+      icon.textContent = dark ? '☀' : '☾';
+    }
+
+    applyTheme();
+    toggle.addEventListener('click', () => {
+      dark = !dark;
+      applyTheme();
+      try { localStorage.setItem(preferenceKey, dark ? 'dark' : 'light'); } catch {}
+    });
+  </script>
+</body>
+</html>
